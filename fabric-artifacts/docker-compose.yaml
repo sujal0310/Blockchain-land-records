@@ -1,0 +1,53 @@
+version: "3.8"
+
+# Reference Hyperledger Fabric v2.5 + Raft + CouchDB Topology (Section 5.2, Table 3)
+services:
+  orderer.landrecords.gov.in:
+    image: hyperledger/fabric-orderer:2.5
+    environment:
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_TLS_ENABLED=true
+      - ORDERER_GENERAL_BOOTSTRAPMETHOD=none
+      - ORDERER_CHANNELPARTICIPATION_ENABLED=true
+    ports:
+      - "7050:7050"
+
+  couchdb.subregistrar:
+    image: couchdb:3.3.2
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=adminpw
+    ports:
+      - "5984:5984"
+
+  peer0.subregistrar.maharashtra.gov.in:
+    image: hyperledger/fabric-peer:2.5
+    environment:
+      - CORE_PEER_ID=peer0.subregistrar.maharashtra.gov.in
+      - CORE_PEER_LOCALMSPID=SubRegistrarMSP
+      - CORE_LEDGER_STATE_STATEDATABASE=CouchDB
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS=couchdb.subregistrar:5984
+    depends_on:
+      - couchdb.subregistrar
+    ports:
+      - "7051:7051"
+
+  couchdb.revenue:
+    image: couchdb:3.3.2
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=adminpw
+    ports:
+      - "7984:5984"
+
+  peer0.revenue.maharashtra.gov.in:
+    image: hyperledger/fabric-peer:2.5
+    environment:
+      - CORE_PEER_ID=peer0.revenue.maharashtra.gov.in
+      - CORE_PEER_LOCALMSPID=RevenueDeptMSP
+      - CORE_LEDGER_STATE_STATEDATABASE=CouchDB
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS=couchdb.revenue:5984
+    depends_on:
+      - couchdb.revenue
+    ports:
+      - "9051:9051"

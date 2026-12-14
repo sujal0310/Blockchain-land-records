@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Land Records | Permissioned Blockchain Portal (DILRMP / ULPIN)</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand" id="brand-home" role="button" tabindex="0">
+        <span class="brand-badge">P</span>
+        <span class="brand-text">Land Records</span>
+      </div>
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <!-- Dynamically rendered based on authenticated role -->
+      </nav>
+    </div>
+    <div class="topbar-right" id="session-controls">
+      <span class="session-pill muted">Unauthenticated</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast-area" class="toast-area" aria-live="polite"></div>
+    <section id="view-root" class="view-root">
+      <!-- Rendered dynamically by app.js -->
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    <div>
+      Permissioned Consortium Ledger: <strong>Hyperledger Fabric v2.5 (Raft)</strong> · World State: <strong>Apache CouchDB</strong> · Off-Chain Vault: <strong>Encrypted + SHA-256</strong>
+    </div>
+    <div>
+      Endorsement Policy: <code>AND('SubRegistrarMSP.peer', 'RevenueDeptMSP.peer')</code> · DILRMP / 14-digit ULPIN
+    </div>
+  </footer>
+
+  <script src="/static/js/crypto.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
